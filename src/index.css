@@ -3,31 +3,55 @@
 @tailwind utilities;
 
 @layer base {
-  html { font-family: 'Inter', system-ui, sans-serif; -webkit-text-size-adjust: 100%; color-scheme: dark; }
-  body { background-color: #0B3D2E; color: #fff; min-height: 100dvh; overscroll-behavior: none; }
+  html { font-family: Nunito, system-ui, sans-serif; -webkit-text-size-adjust: 100%; color-scheme: light; }
+  /* Red wrapping paper with printed snowflakes */
+  body {
+    color: #fff; min-height: 100dvh; overscroll-behavior: none; background-color: #B5122B;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'%3E%3Cg id='f'%3E%3Cpath d='M24 10v28M12 17l24 14M36 17L12 31M20 12l4 4 4-4M20 36l4-4 4 4'/%3E%3C/g%3E%3Cpath d='M72 58v28M60 65l24 14M84 65L60 79M68 60l4 4 4-4M68 84l4-4 4 4'/%3E%3C/g%3E%3Cg fill='%23F6C445' fill-opacity='.35'%3E%3Ccircle cx='72' cy='24' r='3'/%3E%3Ccircle cx='24' cy='72' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  }
   button { min-height: 44px; }
-  :focus-visible { outline: 3px solid #FFD700; outline-offset: 2px; }
+  :focus-visible { outline: 3px solid #1F5FA8; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
 }
 
 @layer components {
-  .card { @apply bg-surface rounded-2xl border border-white/10 p-4; }
-  .field { @apply bg-surface-2 border border-white/25 rounded-lg px-3 py-2 text-base text-white w-full min-h-[44px] placeholder:text-cream/60; }
-  .h2 { @apply font-display text-xl text-gold; }
-  .btn { @apply rounded-full px-5 py-3 font-bold text-base transition active:scale-95 disabled:opacity-40 disabled:active:scale-100; }
-  .btn-gold { @apply btn bg-gold text-surface; }
-  .btn-berry { @apply btn bg-berry text-white; }
-  .btn-ghost { @apply btn border border-white/40 text-cream; }
-  .chip { @apply rounded-xl border-2 px-3 py-2 text-sm font-bold transition; }
-  .chip-on { @apply border-gold bg-gold/15 text-white; }
-  .chip-off { @apply border-white/15 bg-surface-2 text-cream/80; }
+  .candy { background: repeating-linear-gradient(45deg, #D11F3A 0 10px, #fff 10px 20px); }
+  /* White card with a drift of snow piled along its top edge */
+  .card { @apply relative bg-white text-ink rounded-2xl p-4 mt-3; box-shadow: 0 5px 0 rgba(80, 0, 14, .45); }
+  .card::before {
+    content: ''; position: absolute; left: 12px; right: 12px; top: -9px; height: 18px; pointer-events: none;
+    background: radial-gradient(circle at 50% 100%, #fff 17px, transparent 17.5px) 0 0 / 34px 18px round;
+  }
+  /* Candy-cane frame around a green panel */
+  .panel { @apply candy rounded-3xl p-2.5; box-shadow: 0 5px 0 rgba(80, 0, 14, .45); }
+  .panel > div { @apply bg-pine text-white rounded-2xl p-4; }
+  .field { @apply bg-white border-2 border-pine/50 rounded-xl px-3 py-2 text-base text-ink w-full min-h-[44px] placeholder:text-ink/60; }
+  .h2 { @apply font-display font-bold text-[26px] leading-tight text-berry; }
+  .ph { @apply font-display font-bold text-[28px] leading-tight text-white; }
+  .btn { @apply rounded-full px-5 py-3 font-extrabold text-base transition active:translate-y-1 disabled:opacity-50 disabled:active:translate-y-0; }
+  .btn-go { @apply btn bg-pine text-white; box-shadow: 0 4px 0 #072A1C; }
+  .btn-gold { @apply btn bg-gold text-ink; box-shadow: 0 4px 0 #A87708; }
+  .btn-berry { @apply btn bg-berry text-white; box-shadow: 0 4px 0 #6E0617; }
+  .btn-ghost { @apply btn border-2 border-current; }
+  .chip { @apply rounded-xl border-2 px-3 py-2 text-[15px] font-bold transition; }
+  .chip-on { @apply border-pine bg-pine text-white; }
+  .chip-off { @apply border-pine/30 bg-frost text-ink; }
+  .link { @apply px-3 text-sm font-bold underline text-ink; }
+  /* A game wrapped as a present */
+  .present { @apply relative block w-full pt-7 text-center transition active:scale-95; }
+  .present .box { @apply relative flex flex-col items-center justify-center rounded-lg px-2 py-3 min-h-[124px] overflow-hidden; box-shadow: 0 5px 0 rgba(80, 0, 14, .45); }
+  .present .box::before { content: ''; position: absolute; inset: 0 auto 0 50%; width: 20px; margin-left: -10px; background: var(--r); }
+  .present .box::after { content: ''; position: absolute; inset: 50% 0 auto 0; height: 20px; margin-top: -10px; background: var(--r); }
+  .present .tag { @apply relative z-10 bg-white text-ink rounded-lg px-2 py-1.5 w-full max-w-[136px]; box-shadow: 0 2px 5px rgba(0, 0, 0, .3); }
+  .present svg { @apply absolute z-10 top-0 left-1/2 -ml-8; }
 }
 
 @layer utilities {
-  .pt-safe { padding-top: calc(1.5rem + env(safe-area-inset-top)); }
+  .pt-safe { padding-top: env(safe-area-inset-top); }
   .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
-  .pb-nav { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  .pb-nav { padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .snow { display: none; }
 }

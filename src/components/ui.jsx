@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Snow } from './festive'
 
 export function Chip({ on, children, className = '', ...rest }) {
   return (
@@ -31,17 +32,13 @@ export function Burst({ emoji, title, sub, onDone }) {
     return () => clearTimeout(t)
   }, [])
   return (
-    <button type="button" onClick={onDone} className="fixed inset-0 z-50 w-full flex items-center justify-center bg-black/75 overflow-hidden px-6">
-      {[8, 22, 37, 55, 70, 88].map((x, i) => (
-        <span key={x} aria-hidden="true" className="absolute top-0 text-3xl animate-fall" style={{ left: `${x}%`, animationDelay: `${-i * 0.7}s` }}>
-          {i % 2 ? '🎄' : '❄️'}
-        </span>
-      ))}
-      <span role="status" className="relative block bg-berry border-2 border-gold rounded-3xl px-8 py-10 text-center animate-burst">
+    <button type="button" onClick={onDone} className="fixed inset-0 z-50 w-full flex items-center justify-center bg-pine/90 overflow-hidden px-6">
+      <Snow count={24} />
+      <span role="status" className="relative block candy rounded-3xl p-3 text-center animate-burst"><span className="block bg-white rounded-2xl px-8 py-9">
         <span className="block text-7xl mb-4">{emoji}</span>
-        <span className="block font-display text-3xl text-white">{title}</span>
-        {sub && <span className="block text-cream mt-2">{sub}</span>}
-      </span>
+        <span className="block font-display font-bold text-4xl text-berry">{title}</span>
+        {sub && <span className="block text-ink mt-2 font-bold">{sub}</span>}
+      </span></span>
     </button>
   )
 }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { GAMES, MODES } from '../constants'
 import { problem, points, result } from '../lib/scoring'
 import { Chip } from '../components/ui'
+import { Present } from '../components/festive'
 
 export function blankRound(game, players) {
   const ids = players.map((p) => p.id)
@@ -51,12 +52,13 @@ export default function Log({ players, rounds, draft, setDraft, onSave }) {
     // Games typed in earlier come back as one-tap buttons, remembering how they were logged.
     const extras = [...new Map(rounds.filter((r) => !known.has(r.game))
       .map((r) => [r.game, { name: r.game, emoji: r.emoji, mode: r.mode, low: r.low }])).values()]
-    const Tile = ({ g }) => (
-      <button type="button" className="card !p-3 text-left hover:border-gold active:scale-95 transition" onClick={() => setDraft(blankRound(g, players))}>
-        <span className="text-2xl block">{g.emoji}</span>
-        <span className="font-bold block mt-1 leading-tight">{g.name}</span>
-        {count(g.name) > 0 && <span className="text-sm text-gold">Played {count(g.name)}×</span>}
-      </button>
+    const presents = (list, offset) => (
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2">
+        {list.map((g, i) => (
+          <Present key={g.name} index={i + offset} emoji={g.emoji} title={g.name}
+            note={count(g.name) > 0 ? `Played ${count(g.name)}×` : null} onClick={() => setDraft(blankRound(g, players))} />
+        ))}
+      </div>
     )
     const start = (e) => {
       e.preventDefault()
@@ -72,19 +74,19 @@ export default function Log({ players, rounds, draft, setDraft, onSave }) {
           <label htmlFor="new-game" className="h2 block">What are we playing?</label>
           <div className="flex gap-2">
             <input id="new-game" className="field" placeholder="Type any game" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
-            <button className="btn-gold shrink-0" disabled={!name.trim()}>Start</button>
+            <button className="btn-go shrink-0" disabled={!name.trim()}>Start</button>
           </div>
         </form>
         {extras.length > 0 && (
-          <section><h2 className="h2 mb-3">Today's games</h2>
-            <div className="grid grid-cols-2 gap-3">{extras.map((g) => <Tile key={g.name} g={g} />)}</div>
+          <section><h2 className="ph">Today's games</h2>
+            {presents(extras, 2)}
           </section>
         )}
-        <section><h2 className="h2 mb-3">Everyone plays</h2>
-          <div className="grid grid-cols-2 gap-3">{GAMES.filter((g) => !g.duel).map((g) => <Tile key={g.name} g={g} />)}</div>
+        <section><h2 className="ph">Everyone plays</h2>
+          {presents(GAMES.filter((g) => !g.duel), 0)}
         </section>
-        <section><h2 className="h2 mb-3">Two-player duels</h2>
-          <div className="grid grid-cols-2 gap-3">{GAMES.filter((g) => g.duel).map((g) => <Tile key={g.name} g={g} />)}</div>
+        <section><h2 className="ph">Two-player duels</h2>
+          {presents(GAMES.filter((g) => g.duel), 3)}
         </section>
       </div>
     )
@@ -107,9 +109,9 @@ export default function Log({ players, rounds, draft, setDraft, onSave }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-3">
+      <div className="card flex items-center gap-3">
         <span className="text-4xl">{draft.emoji}</span>
-        <h2 className="font-display text-2xl flex-1 leading-tight">{draft.game}</h2>
+        <h2 className="font-display font-bold text-3xl text-berry flex-1 leading-tight">{draft.game}</h2>
         <button type="button" className="btn-ghost !px-4 !py-2" onClick={() => setDraft(null)}>Cancel</button>
       </div>
 
@@ -147,7 +149,7 @@ export default function Log({ players, rounds, draft, setDraft, onSave }) {
             </div>
           </>}
           {draft.mode === 'winner' && <>
-            <h3 className="font-bold">Who won? <span className="font-normal text-cream/80">Tap more than one for a tie.</span></h3>
+            <h3 className="font-bold">Who won? <span className="font-normal text-ink/80">Tap more than one for a tie.</span></h3>
             <div className="grid grid-cols-2 gap-2">
               {inGame.map((p) => (
                 <Chip key={p.id} on={draft.winners.includes(p.id)} onClick={() => set({ winners: toggle(draft.winners, p.id) })}>{p.emoji} {p.name}</Chip>
@@ -187,17 +189,17 @@ export default function Log({ players, rounds, draft, setDraft, onSave }) {
           <Chip on={draft.gift} onClick={() => set({ gift: !draft.gift })}>🎁 Winner gets a gift</Chip>
         </div>
         <label className="block">
-          <span className="text-sm text-cream/80">Notes (optional)</span>
+          <span className="text-sm text-ink/80">Notes (optional)</span>
           <textarea id="notes" className="field mt-1" rows={2} maxLength={300} placeholder="Trash talk goes here" value={draft.notes} onChange={(e) => set({ notes: e.target.value })} />
         </label>
       </section>
 
       {pts && (
-        <p className="text-center" aria-live="polite">
-          <span className="block font-display text-2xl text-gold">
+        <p className="card text-center" aria-live="polite">
+          <span className="block font-display font-bold text-3xl text-berry">
             {res.kind === 'coop-win' ? 'Team effort!' : res.kind === 'coop-loss' ? 'The game won this one' : res.kind === 'tie' ? `${label(res.winners)} tie` : `${label(res.winners)} ${res.winners.length > 1 ? 'win' : 'wins'}!`}
           </span>
-          <span className="text-cream">{inGame.map((p) => `${p.name} +${pts[p.id]}`).join('  ·  ')}</span>
+          <span className="font-bold">{inGame.map((p) => `${p.name} +${pts[p.id]}`).join('  ·  ')}</span>
         </p>
       )}
       <button type="button" className="btn-gold w-full" disabled={!!issue || busy} onClick={save}>

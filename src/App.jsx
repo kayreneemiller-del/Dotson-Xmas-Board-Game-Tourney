@@ -3,14 +3,15 @@ import { DEFAULT_PLAYERS } from './constants'
 import { newId, useStore } from './lib/store'
 import { tournament } from './lib/scoring'
 import { Burst } from './components/ui'
+import { Drift, Garland, Snow, Stockings } from './components/festive'
 import Log from './pages/Log'
 import Standings from './pages/Standings'
 import Gifts from './pages/Gifts'
 import Players from './pages/Players'
 
 const TABS = [
-  { id: 'log', label: 'Log game', icon: '🎲' },
-  { id: 'standings', label: 'Standings', icon: '🏆' },
+  { id: 'log', label: 'Log game', icon: '🎄' },
+  { id: 'standings', label: 'Standings', icon: '⭐' },
   { id: 'gifts', label: 'Gifts', icon: '🎁' },
   { id: 'players', label: 'Players', icon: '⛄' },
 ]
@@ -72,14 +73,23 @@ export default function App() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 pt-safe pb-nav">
-      <header className="mb-5">
-        <h1 className="font-display text-4xl leading-none text-gold">Sibling Showdown</h1>
-        <p className="text-cream mt-2">🎄 The Dotson Christmas board game tournament</p>
+    <div className="pb-nav">
+      <header className="relative bg-pine pt-safe overflow-hidden">
+        <Snow />
+        <div className="max-w-2xl mx-auto relative">
+          <Garland />
+          <div className="px-4 text-center">
+            <h1 className="font-display font-bold text-[44px] leading-none text-white">Sibling Showdown</h1>
+            <p className="text-white font-bold mt-1 mb-4">A very Dotson Christmas</p>
+            {!(tab === 'log' && draft) && <Stockings stats={players.map((p) => t.ranked.find((s) => s.id === p.id))} started={t.log.length > 0} />}
+          </div>
+        </div>
+        <Drift />
       </header>
-      {error && <p role="alert" className="card !border-gold mb-4">{error}</p>}
+      <main className="max-w-2xl mx-auto px-4 pt-5">
+      {error && <p role="alert" className="card ring-4 ring-gold mb-5">{error}</p>}
 
-      {status === 'loading' ? <p className="text-cream py-10 text-center">Setting up the board…</p> : <>
+      {status === 'loading' ? <p className="font-bold py-10 text-center">Setting up the board…</p> : <>
         {tab === 'log' && (finished && !draft
           ? <div className="card text-center space-y-3">
               <p>The champion has been crowned. Reopen the tournament from the Gifts tab to log more games.</p>
@@ -90,16 +100,17 @@ export default function App() {
         {tab === 'gifts' && <Gifts t={t} players={players} gifts={data.gifts} finished={finished} onFinish={finish} put={put} remove={remove} celebrate={setBurst} />}
         {tab === 'players' && <Players players={players} status={status} put={put} onClear={clearAll} hasGames={rounds.length > 0} />}
       </>}
+      </main>
 
-      <nav className="fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-white/15 pb-safe">
+      <nav className="fixed bottom-0 inset-x-0 z-40 bg-white pb-safe"><div className="candy h-2" aria-hidden="true" /><div className="">
         <div className="flex max-w-2xl mx-auto">
           {TABS.map((x) => (
             <button key={x.id} type="button" aria-current={tab === x.id ? 'page' : undefined} onClick={() => go(x.id)}
-              className={`flex-1 py-2 border-t-2 ${tab === x.id ? 'text-gold border-gold' : 'text-cream/80 border-transparent'}`}>
-              <span className="block text-xl">{x.icon}</span><span className="text-[13px] font-medium">{x.label}</span>
+              className={`flex-1 py-1.5 m-1 rounded-xl ${tab === x.id ? 'bg-pine text-white' : 'text-ink'}`}>
+              <span className="block text-xl">{x.icon}</span><span className="text-[13px] font-bold">{x.label}</span>
             </button>
           ))}
-        </div>
+        </div></div>
       </nav>
       {burst && <Burst {...burst} onDone={() => setBurst(null)} />}
     </div>

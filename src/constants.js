@@ -1,9 +1,9 @@
 // Defaults only. Names, emoji and teams are editable in the Players tab.
 export const DEFAULT_PLAYERS = [
-  { id: 'kayla', name: 'Kayla', emoji: '🦋', team: 'a', color: '#5EEAD4' },
-  { id: 'matt', name: 'Matt', emoji: '🎯', team: 'a', color: '#FF9DBB' },
-  { id: 'mike', name: 'Mike', emoji: '🎲', team: 'b', color: '#8CCBFF' },
-  { id: 'dani', name: 'Dani', emoji: '🌟', team: 'b', color: '#FFB861' },
+  { id: 'kayla', name: 'Kayla', emoji: '🦋', team: 'a', color: '#C2185B' },
+  { id: 'matt', name: 'Matt', emoji: '🎯', team: 'a', color: '#17633F' },
+  { id: 'mike', name: 'Mike', emoji: '🎲', team: 'b', color: '#1F5FA8' },
+  { id: 'dani', name: 'Dani', emoji: '🌟', team: 'b', color: '#9A5200' },
 ]
 
 // mode is how the game is usually logged; it can be changed for any round.
