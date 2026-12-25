@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: 'Inter', system-ui, sans-serif; -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  body { background-color: #0B3D2E; color: #fff; min-height: 100dvh; overscroll-behavior: none; }
+  button { min-height: 44px; }
+  :focus-visible { outline: 3px solid #FFD700; outline-offset: 2px; }
+}
+
+@layer components {
+  .card { @apply bg-surface rounded-2xl border border-white/10 p-4; }
+  .field { @apply bg-surface-2 border border-white/25 rounded-lg px-3 py-2 text-base text-white w-full min-h-[44px] placeholder:text-cream/60; }
+  .h2 { @apply font-display text-xl text-gold; }
+  .btn { @apply rounded-full px-5 py-3 font-bold text-base transition active:scale-95 disabled:opacity-40 disabled:active:scale-100; }
+  .btn-gold { @apply btn bg-gold text-surface; }
+  .btn-berry { @apply btn bg-berry text-white; }
+  .btn-ghost { @apply btn border border-white/40 text-cream; }
+  .chip { @apply rounded-xl border-2 px-3 py-2 text-sm font-bold transition; }
+  .chip-on { @apply border-gold bg-gold/15 text-white; }
+  .chip-off { @apply border-white/15 bg-surface-2 text-cream/80; }
+}
+
+@layer utilities {
+  .pt-safe { padding-top: calc(1.5rem + env(safe-area-inset-top)); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .pb-nav { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
